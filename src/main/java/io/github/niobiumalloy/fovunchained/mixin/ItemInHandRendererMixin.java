@@ -18,6 +18,29 @@ public abstract class ItemInHandRendererMixin {
 
     @Inject(
             method = "renderArmWithItem",
+            at = @At("HEAD"),
+            cancellable = true
+    )
+    private void hideEmptyHand(
+            AbstractClientPlayer player,
+            float frameInterp,
+            float xRot,
+            InteractionHand hand,
+            float attack,
+            ItemStack itemStack,
+            float inverseArmHeight,
+            PoseStack poseStack,
+            SubmitNodeCollector submitNodeCollector,
+            int lightCoords,
+            CallbackInfo ci
+    ) {
+        if (Config.INSTANCE.hideEmptyHandEnabled && itemStack.isEmpty()) {
+            ci.cancel(); // Skips rendering the hand entirely if holding nothing
+        }
+    }
+
+    @Inject(
+            method = "renderArmWithItem",
             at = @At(
                     value = "INVOKE",
                     target = "Lcom/mojang/blaze3d/vertex/PoseStack;pushPose()V",

@@ -13,4 +13,6 @@ public class Config {
     public float handOffsetX = 0.0f;
     public float handOffsetY = 0.0f;
     public float handOffsetZ = 0.0f;
+
+    public boolean hideEmptyHandEnabled = false;
 }

@@ -29,6 +29,8 @@ public class Commands {
                             src.sendFeedback(Component.literal("§e/fovunchained setHandOffset <x> <y> <z>"));
                             src.sendFeedback(Component.literal("§e/fovunchained getHandOffset"));
                             src.sendFeedback(Component.literal("§e/fovunchained toggleCustomHandOffset"));
+                            src.sendFeedback(Component.literal("§e/fovunchained getHideEmptyHand"));
+                            src.sendFeedback(Component.literal("§e/fovunchained toggleHideEmptyHand"));
                             return 1;
                         })
                 )
@@ -116,6 +118,22 @@ public class Commands {
                             ConfigManager.save();
                             FabricClientCommandSource src = context.getSource();
                             src.sendFeedback(Component.literal("§6CustomHandOffsetEnabled set to: " + config.customHandOffsetEnabled));
+                            return 1;
+                        })
+                )
+                .then(ClientCommands.literal("getHideEmptyHand")
+                        .executes(context -> {
+                            FabricClientCommandSource src = context.getSource();
+                            src.sendFeedback(Component.literal("§6HideEmptyHandEnabled: " + config.hideEmptyHandEnabled));
+                            return 1;
+                        })
+                )
+                .then(ClientCommands.literal("toggleHideEmptyHand")
+                        .executes(context -> {
+                            config.hideEmptyHandEnabled = !config.hideEmptyHandEnabled;
+                            ConfigManager.save();
+                            FabricClientCommandSource src = context.getSource();
+                            src.sendFeedback(Component.literal("§6HideEmptyHandEnabled set to: " + config.hideEmptyHandEnabled));
                             return 1;
                         })
                 )
