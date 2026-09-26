@@ -1,7 +1,7 @@
-package io.github.niobiumalloy.fovunchained.mixin;
+package io.github.niobiumalloy.firstpersontweaks.mixin;
 
 
-import io.github.niobiumalloy.fovunchained.config.Config;
+import io.github.niobiumalloy.firstpersontweaks.config.Config;
 import net.minecraft.client.Camera;
 import net.minecraft.client.Minecraft;
 
