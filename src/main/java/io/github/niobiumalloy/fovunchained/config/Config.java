@@ -8,4 +8,9 @@ public class Config {
 
     public boolean customSwingSpeedEnabled = true;
     public float swingSpeedMultiplier = 2.0f;
+
+    public boolean customHandOffsetEnabled = false;
+    public float handOffsetX = 0.0f;
+    public float handOffsetY = 0.0f;
+    public float handOffsetZ = 0.0f;
 }

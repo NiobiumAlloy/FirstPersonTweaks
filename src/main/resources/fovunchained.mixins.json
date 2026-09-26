@@ -5,7 +5,8 @@
   "mixins": [],
   "client": [
     "CameraMixin",
-    "LivingEntityMixin"
+    "LivingEntityMixin",
+    "ItemInHandRendererMixin"
   ],
   "injectors": {
     "defaultRequire": 1

@@ -26,6 +26,9 @@ public class Commands {
                             src.sendFeedback(Component.literal("§e/fovunchained setSwingSpeed <float>"));
                             src.sendFeedback(Component.literal("§e/fovunchained getSwingSpeed"));
                             src.sendFeedback(Component.literal("§e/fovunchained toggleCustomSwingSpeed"));
+                            src.sendFeedback(Component.literal("§e/fovunchained setHandOffset <x> <y> <z>"));
+                            src.sendFeedback(Component.literal("§e/fovunchained getHandOffset"));
+                            src.sendFeedback(Component.literal("§e/fovunchained toggleCustomHandOffset"));
                             return 1;
                         })
                 )
@@ -80,6 +83,39 @@ public class Commands {
                             ConfigManager.save();
                             FabricClientCommandSource src = context.getSource();
                             src.sendFeedback(Component.literal("§6CustomSwingSpeedEnabled set to: " + config.customSwingSpeedEnabled));
+                            return 1;
+                        })
+                )
+                .then(ClientCommands.literal("setHandOffset")
+                        .then(ClientCommands.argument("x", FloatArgumentType.floatArg())
+                                .then(ClientCommands.argument("y", FloatArgumentType.floatArg())
+                                        .then(ClientCommands.argument("z", FloatArgumentType.floatArg())
+                                                .executes(context -> {
+                                                    config.handOffsetX = FloatArgumentType.getFloat(context, "x");
+                                                    config.handOffsetY = FloatArgumentType.getFloat(context, "y");
+                                                    config.handOffsetZ = FloatArgumentType.getFloat(context, "z");
+                                                    ConfigManager.save();
+                                                    FabricClientCommandSource src = context.getSource();
+                                                    src.sendFeedback(Component.literal("§6HandOffset set to: " + config.handOffsetX + ", " + config.handOffsetY + ", " + config.handOffsetZ));
+                                                    return 1;
+                                                })
+                                        )
+                                )
+                        )
+                )
+                .then(ClientCommands.literal("getHandOffset")
+                        .executes(context -> {
+                            FabricClientCommandSource src = context.getSource();
+                            src.sendFeedback(Component.literal("§6HandOffset: " + config.handOffsetX + ", " + config.handOffsetY + ", " + config.handOffsetZ));
+                            return 1;
+                        })
+                )
+                .then(ClientCommands.literal("toggleCustomHandOffset")
+                        .executes(context -> {
+                            config.customHandOffsetEnabled = !config.customHandOffsetEnabled;
+                            ConfigManager.save();
+                            FabricClientCommandSource src = context.getSource();
+                            src.sendFeedback(Component.literal("§6CustomHandOffsetEnabled set to: " + config.customHandOffsetEnabled));
                             return 1;
                         })
                 )
