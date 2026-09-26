@@ -1,10 +1,10 @@
-package io.github.niobiumalloy.fovunchained;
+package io.github.niobiumalloy.firstpersontweaks;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.FloatArgumentType;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
-import io.github.niobiumalloy.fovunchained.config.Config;
-import io.github.niobiumalloy.fovunchained.config.ConfigManager;
+import io.github.niobiumalloy.firstpersontweaks.config.Config;
+import io.github.niobiumalloy.firstpersontweaks.config.ConfigManager;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommands;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.commands.CommandBuildContext;
@@ -15,22 +15,22 @@ public class Commands {
     public static void register(CommandDispatcher<FabricClientCommandSource> dispatcher, CommandBuildContext registryAccess) {
         Config config = Config.INSTANCE;
 
-        dispatcher.register(ClientCommands.literal("fovunchained")
+        dispatcher.register(ClientCommands.literal("firstpersontweaks")
                 .then(ClientCommands.literal("help")
                         .executes(context -> {
                             FabricClientCommandSource src = context.getSource();
-                            src.sendFeedback(Component.literal("§6--- FovUnchained command help ---"));
-                            src.sendFeedback(Component.literal("§e/fovunchained setFov <int>"));
-                            src.sendFeedback(Component.literal("§e/fovunchained getFov"));
-                            src.sendFeedback(Component.literal("§e/fovunchained toggleCustomFov"));
-                            src.sendFeedback(Component.literal("§e/fovunchained setSwingSpeed <float>"));
-                            src.sendFeedback(Component.literal("§e/fovunchained getSwingSpeed"));
-                            src.sendFeedback(Component.literal("§e/fovunchained toggleCustomSwingSpeed"));
-                            src.sendFeedback(Component.literal("§e/fovunchained setHandOffset <x> <y> <z>"));
-                            src.sendFeedback(Component.literal("§e/fovunchained getHandOffset"));
-                            src.sendFeedback(Component.literal("§e/fovunchained toggleCustomHandOffset"));
-                            src.sendFeedback(Component.literal("§e/fovunchained getHideEmptyHand"));
-                            src.sendFeedback(Component.literal("§e/fovunchained toggleHideEmptyHand"));
+                            src.sendFeedback(Component.literal("§6--- FirstPersonTweaks command help ---"));
+                            src.sendFeedback(Component.literal("§e/firstpersontweaks setFov <int>"));
+                            src.sendFeedback(Component.literal("§e/firstpersontweaks getFov"));
+                            src.sendFeedback(Component.literal("§e/firstpersontweaks toggleCustomFov"));
+                            src.sendFeedback(Component.literal("§e/firstpersontweaks setSwingSpeed <float>"));
+                            src.sendFeedback(Component.literal("§e/firstpersontweaks getSwingSpeed"));
+                            src.sendFeedback(Component.literal("§e/firstpersontweaks toggleCustomSwingSpeed"));
+                            src.sendFeedback(Component.literal("§e/firstpersontweaks setHandOffset <x> <y> <z>"));
+                            src.sendFeedback(Component.literal("§e/firstpersontweaks getHandOffset"));
+                            src.sendFeedback(Component.literal("§e/firstpersontweaks toggleCustomHandOffset"));
+                            src.sendFeedback(Component.literal("§e/firstpersontweaks getHideEmptyHand"));
+                            src.sendFeedback(Component.literal("§e/firstpersontweaks toggleHideEmptyHand"));
                             return 1;
                         })
                 )

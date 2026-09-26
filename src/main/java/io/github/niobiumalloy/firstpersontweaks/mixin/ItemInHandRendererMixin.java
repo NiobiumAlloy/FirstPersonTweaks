@@ -1,7 +1,7 @@
-package io.github.niobiumalloy.fovunchained.mixin;
+package io.github.niobiumalloy.firstpersontweaks.mixin;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import io.github.niobiumalloy.fovunchained.config.Config;
+import io.github.niobiumalloy.firstpersontweaks.config.Config;
 import net.minecraft.client.player.AbstractClientPlayer;
 import net.minecraft.client.renderer.ItemInHandRenderer;
 import net.minecraft.client.renderer.SubmitNodeCollector;

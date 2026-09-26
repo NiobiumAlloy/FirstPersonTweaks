@@ -1,4 +1,4 @@
-package io.github.niobiumalloy.fovunchained.config;
+package io.github.niobiumalloy.firstpersontweaks.config;
 
 public class Config {
     public static Config INSTANCE = new Config();
