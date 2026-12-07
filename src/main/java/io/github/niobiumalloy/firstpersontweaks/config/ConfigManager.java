@@ -10,6 +10,7 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.nio.file.Path;
+import java.util.ArrayList;
 
 public class ConfigManager {
     private static final Gson GSON = new GsonBuilder().setPrettyPrinting().create();
@@ -18,13 +19,19 @@ public class ConfigManager {
     public static void load() {
         File file = CONFIG_PATH.toFile();
         if (!file.exists()) {
-
-            FirstPersonTweaks.LOGGER.info("FirstPersonTweaks config created");
+            save();
+            FirstPersonTweaks.LOGGER.info("FirstPersonTweaks config created.");
             return;
         }
 
         try (FileReader reader = new FileReader(file)) {
-            Config.INSTANCE = GSON.fromJson(reader, Config.class);
+            Config loaded = GSON.fromJson(reader, Config.class);
+            if (loaded != null) {
+                if (loaded.fastUseBlacklist == null) {
+                    loaded.fastUseBlacklist = new ArrayList<>();
+                }
+                Config.INSTANCE = loaded;
+            }
             FirstPersonTweaks.LOGGER.info("FirstPersonTweaks config loaded.");
         } catch (IOException e) {
             FirstPersonTweaks.LOGGER.error("Failed to load FirstPersonTweaks config", e);

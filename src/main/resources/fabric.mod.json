@@ -3,25 +3,28 @@
   "id": "firstpersontweaks",
   "version": "${version}",
   "name": "FirstPersonTweaks",
-  "description": "do /fov",
+  "description": "First-person FOV, swing speed, hand offset, and fast-use tweaks. Open config with /fpt or ModMenu.",
   "authors": [
     "NiobiumAlloy"
   ],
   "contact": {},
   "license": "CC0-1.0",
   "icon": "assets/duck128x128.png",
-  "environment": "*",
+  "environment": "client",
   "entrypoints": {
     "client": [
       "io.github.niobiumalloy.firstpersontweaks.FirstPersonTweaks"
+    ],
+    "modmenu": [
+      "io.github.niobiumalloy.firstpersontweaks.compat.ModMenuIntegration"
     ]
   },
   "mixins": [
     "firstpersontweaks.mixins.json"
   ],
   "depends": {
-    "fabricloader": ">=0.19.0",
-    "minecraft": "~26.1.2",
+    "fabricloader": ">=0.19.5",
+    "minecraft": ">=26.3",
     "java": ">=25",
     "fabric-api": "*"
   }

@@ -6,12 +6,19 @@ plugins {
 version = project.mod_version
 group = project.maven_group
 
-repositories {}
+repositories {
+    maven { name = 'TerraformersMC'; url = 'https://maven.terraformersmc.com/' }
+}
 
 dependencies {
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
+
+    // Core Fabric
     implementation "net.fabricmc:fabric-loader:${project.loader_version}"
     implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+    // ModMenu (optional at runtime; adds the config gear button)
+    implementation "com.terraformersmc:modmenu:${project.modmenu_version}"
 }
 
 processResources {

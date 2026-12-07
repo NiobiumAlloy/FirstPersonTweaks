@@ -1,5 +1,8 @@
 package io.github.niobiumalloy.firstpersontweaks.config;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class Config {
     public static Config INSTANCE = new Config();
 
@@ -15,4 +18,8 @@ public class Config {
     public float handOffsetZ = 0.0f;
 
     public boolean hideEmptyHandEnabled = false;
+
+    public boolean fastUseEnabled = false;
+    public int fastUseDelay = 2;
+    public List<String> fastUseBlacklist = new ArrayList<>();
 }
